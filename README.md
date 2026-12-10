@@ -4,7 +4,7 @@ Repository to host solutions for the [yearly advent of code challenges](https://
 
 From the [Advent Of Code](https://adventofcode.com/about) page on December 2017:
 
-> *"Advent of Code is a series of small programming puzzles for a variety of skill levels. They are self-contained and are just as appropriate for an expert who wants to stay sharp as they are for a beginner who is just learning to code. Each puzzle calls upon different skills and has two parts that build on a theme."*
+> _"Advent of Code is a series of small programming puzzles for a variety of skill levels. They are self-contained and are just as appropriate for an expert who wants to stay sharp as they are for a beginner who is just learning to code. Each puzzle calls upon different skills and has two parts that build on a theme."_
 
 ## Language Breakdown
 
@@ -14,7 +14,8 @@ Specific versions detailed in each year's README file.
 
 |                 Year                  |  Language  | Completion |
 | :-----------------------------------: | :--------: | :--------: |
-| [2025](https://adventofcode.com/2025) |    Rust    |   00/50    |
+| [2026](https://adventofcode.com/2026) |    Lua     |   00/50    |
+| [2025](https://adventofcode.com/2025) |    Rust    |   10/50    |
 | [2024](https://adventofcode.com/2024) |   Elixir   |   30/50    |
 | [2023](https://adventofcode.com/2023) |    Rust    |   36/50    |
 | [2022](https://adventofcode.com/2022) |   Scala    |   43/50    |

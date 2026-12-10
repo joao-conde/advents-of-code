@@ -1,0 +1,21 @@
+name: 2026
+on: [push]
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leafo/gh-actions-lua@v13
+        with:
+          luaVersion: "5.3"
+      - uses: leafo/gh-actions-luarocks@v6
+      - uses: JohnnyMorganz/stylua-action@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: latest
+          args: false
+      - run: luarocks install luacheck
+      - run: stylua --check .
+        working-directory: 2026/
+      - run: luacheck --codes src
+        working-directory: 2026/
