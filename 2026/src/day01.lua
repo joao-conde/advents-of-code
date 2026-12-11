@@ -11,7 +11,7 @@ local function main()
 	end
 
 	-- build a sorted list of (container ID, frequency)
-	local frequency_pairs = table.pairs_table(frequencies)
+	local frequency_pairs = table.key_value_pairs(frequencies)
 	table.sort_by(frequency_pairs, function(e)
 		return e[2]
 	end)
