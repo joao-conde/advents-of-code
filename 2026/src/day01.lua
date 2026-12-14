@@ -12,7 +12,7 @@ local function main()
 
 	-- build a sorted list of (container ID, frequency)
 	local frequency_pairs = utils.table.entries(frequencies)
-	utils.table.sort_by(frequency_pairs, function(e)
+	utils.list.sort_by(frequency_pairs, function(e)
 		return e.value
 	end)
 

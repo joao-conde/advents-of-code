@@ -1,29 +1,29 @@
 local utils = require("src.utils")
 
 local COLORS = { "r", "o", "y", "g", "b", "v" }
-local COLORS_IDX = utils.table.invert(COLORS)
+local COLORS_IDX = utils.list.invert(COLORS)
+local COLORS_RANK = { r = 1, v = 2, b = 3, g = 4, y = 5, o = 6 }
 
-local function compute_distance(waypoint1, waypoint2)
-	return (COLORS_IDX[waypoint2] - COLORS_IDX[waypoint1] - 1) % #COLORS + 1
+local function compute_distance(from, to)
+	return (COLORS_IDX[to] - COLORS_IDX[from] - 1) % #COLORS + 1
 end
 
 local function execute(route)
 	local total_distance = 0
-	local cur = COLORS[1]
+	local prev = COLORS[1]
 
-	for next_waypoint in utils.str.chars(route) do
-		total_distance = total_distance + compute_distance(cur, next_waypoint)
-		cur = next_waypoint
+	for color in utils.str.chars(route) do
+		total_distance = total_distance + compute_distance(prev, color)
+		prev = color
 	end
 
 	return total_distance
 end
 
 local function rearrange(route)
-	local rank = { r = 1, v = 2, b = 3, g = 4, y = 5, o = 6 }
 	local colors = utils.table.collect(utils.str.chars(route))
-	utils.table.sort_by(colors, function(instruction)
-		return rank[instruction]
+	utils.list.sort_by(colors, function(color)
+		return COLORS_RANK[color]
 	end)
 	return table.concat(colors)
 end
