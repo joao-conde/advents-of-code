@@ -14,5 +14,5 @@ Solutions developed with:
 
 ```bash
 $ lua -v
-Lua 5.3.5  Copyright (C) 1994-2018 Lua.org, PUC-Rio
+Lua 5.3.6  Copyright (C) 1994-2020 Lua.org, PUC-Rio
 ```

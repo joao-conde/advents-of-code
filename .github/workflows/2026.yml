@@ -7,15 +7,15 @@ jobs:
       - uses: actions/checkout@v7
       - uses: leafo/gh-actions-lua@v13
         with:
-          luaVersion: "5.3"
+          luaVersion: "5.3.6"
       - uses: leafo/gh-actions-luarocks@v6
       - uses: JohnnyMorganz/stylua-action@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          version: latest
+          version: 2.7.0
           args: false
       - run: lua -v
-      - run: luarocks install luacheck
+      - run: luarocks install luacheck 1.2.0
       - run: stylua --check .
         working-directory: 2026/
       - run: luacheck --codes src
