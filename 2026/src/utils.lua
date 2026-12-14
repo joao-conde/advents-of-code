@@ -23,15 +23,18 @@ end
 
 function utils.iter.enumerate(iterator_fn, state, control)
 	local i = 0
-	return function()
-		local value = iterator_fn(state, control)
-		if value == nil then
+
+	local function step(...)
+		control = ...
+		if control == nil then
 			return nil
 		end
-
-		control = value
 		i = i + 1
-		return i, value
+		return i, ...
+	end
+
+	return function()
+		return step(iterator_fn(state, control))
 	end
 end
 
@@ -96,10 +99,27 @@ function utils.table.remove_value(list, value)
 	return nil
 end
 
-function utils.table.sort_by(t, key)
-	table.sort(t, function(a, b)
-		return key(a) < key(b)
+function utils.table.sort_by(list, key)
+	local sorted = {}
+	for i, v in ipairs(list) do
+		sorted[i] = {
+			index = i,
+			key = key(v),
+			value = v,
+		}
+	end
+
+	table.sort(sorted, function(a, b)
+		if a.key ~= b.key then
+			return a.key < b.key
+		else
+			return a.index < b.index
+		end
 	end)
+
+	for i, v in ipairs(sorted) do
+		list[i] = v.value
+	end
 end
 
 return utils
