@@ -21,7 +21,7 @@ local function execute(route)
 end
 
 local function rearrange(route)
-	local colors = utils.table.collect(utils.str.chars(route))
+	local colors = utils.iter.collect(utils.str.chars(route))
 	utils.list.sort_by(colors, function(color)
 		return COLORS_RANK[color]
 	end)

@@ -22,6 +22,14 @@ function utils.io.read_to_string(file_path)
 	return contents
 end
 
+function utils.iter.collect(iterator_fn, state, control)
+	local t = {}
+	for x in iterator_fn, state, control do
+		table.insert(t, x)
+	end
+	return t
+end
+
 function utils.iter.enumerate(iterator_fn, state, control)
 	local i = 0
 
@@ -72,14 +80,6 @@ end
 
 function utils.str.chars(str)
 	return string.gmatch(str, ".")
-end
-
-function utils.table.collect(iterator_fn, state, control)
-	local t = {}
-	for x in iterator_fn, state, control do
-		table.insert(t, x)
-	end
-	return t
 end
 
 function utils.table.entries(t)
