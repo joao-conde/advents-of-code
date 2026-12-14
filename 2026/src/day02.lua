@@ -3,7 +3,7 @@ local utils = require("src.utils")
 local PATTERN = { "r", "o", "y", "g", "b", "v" }
 
 local function compute_distance(waypoint1, waypoint2)
-	local i = utils.find_key(PATTERN, waypoint1)
+	local i = utils.table.index_of(PATTERN, waypoint1)
 	local distance = 0
 
 	repeat
@@ -18,7 +18,7 @@ local function execute(program)
 	local total_distance = 0
 	local cur = PATTERN[1]
 
-	for next_waypoint in utils.chars(program) do
+	for next_waypoint in utils.str.chars(program) do
 		total_distance = total_distance + compute_distance(cur, next_waypoint)
 		cur = next_waypoint
 	end
@@ -29,25 +29,25 @@ end
 local function rearrange(program)
 	local rearranged = {}
 	local pattern_i = 0
-	local instructions = utils.from_iter(utils.chars(program))
+	local instructions = utils.table.collect(utils.str.chars(program))
 
 	while #instructions > 0 do
 		local pattern_jump = #PATTERN
 
 		local instruction
 		repeat
-			instruction = utils.remove_value(instructions, PATTERN[(pattern_i + pattern_jump) % #PATTERN + 1])
+			instruction = utils.table.remove_value(instructions, PATTERN[(pattern_i + pattern_jump) % #PATTERN + 1])
 			pattern_jump = pattern_jump - 1
 		until instruction ~= nil
 
 		table.insert(rearranged, instruction)
 	end
 
-	return utils.to_string(rearranged)
+	return table.concat(rearranged)
 end
 
 local function main()
-	local input = utils.read_to_string("input/day02")
+	local input = utils.io.read_to_string("input/day02")
 
 	local p1 = execute(input)
 	print("Part1: " .. p1)

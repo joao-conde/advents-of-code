@@ -1,50 +1,60 @@
-local utils = {}
+local utils = {
+	io = {},
+	iter = {},
+	str = {},
+	table = {},
+}
 
-function utils.chars(str)
+function utils.str.chars(str)
 	return string.gmatch(str, ".")
 end
 
-function utils.read_to_string(file_name)
-	local file = io.open(file_name, "r")
-	if file == nil then
-		error("file not found: " .. file_name)
+function utils.io.read_to_string(file_path)
+	local file, open_err = io.open(file_path, "r")
+	if not file or open_err then
+		error(open_err, 2)
 	end
 
-	local contents = file:read("a")
-	io.close(file)
+	local contents, read_err = file:read("a")
+	file:close()
+
+	if not contents or read_err then
+		error(read_err, 2)
+	end
 
 	return tostring(contents)
 end
 
-function utils.get(str, i)
+function utils.str.at(str, i)
+	if i <= 0 or i > #str then
+		return nil
+	end
 	return string.sub(str, i, i)
 end
 
-function utils.lines(str)
+function utils.str.lines(str)
 	return string.gmatch(str, "([^\n]+)")
 end
 
-function utils.slice(str, i, j)
-	return string.sub(str, i, j)
-end
-
-function utils.find_key(t, value)
-	for k, v in ipairs(t) do
+function utils.table.index_of(list, value)
+	for k, v in ipairs(list) do
 		if v == value then
 			return k
 		end
 	end
+	return nil
 end
 
-function utils.find_value(t, key)
-	for k, v in ipairs(t) do
+function utils.table.find_value(list, key)
+	for k, v in ipairs(list) do
 		if k == key then
 			return v
 		end
 	end
+	return nil
 end
 
-function utils.from_iter(iter)
+function utils.table.collect(iter)
 	local t = {}
 	for x in iter do
 		table.insert(t, x)
@@ -52,7 +62,7 @@ function utils.from_iter(iter)
 	return t
 end
 
-function utils.enumerated(iterator)
+function utils.iter.enumerate(iterator)
 	local i = 0
 	return function()
 		local next = iterator()
@@ -65,40 +75,35 @@ function utils.enumerated(iterator)
 	end
 end
 
-function utils.key_value_pairs(t)
-	local key_value_pairs = {}
+function utils.table.entries(t)
+	local entries = {}
 	for k, v in pairs(t) do
-		table.insert(key_value_pairs, { k, v })
+		table.insert(entries, { key = k, value = v })
 	end
-	return key_value_pairs
+	return entries
 end
 
-function utils.print(t)
+function utils.table.dump(t)
 	for k, v in pairs(t) do
 		print(tostring(k), ", ", tostring(v))
 	end
+	return nil
 end
 
-function utils.remove_value(t, value)
-	for k, v in ipairs(t) do
+function utils.table.remove_value(list, value)
+	for k, v in ipairs(list) do
 		if v == value then
-			return table.remove(t, k)
+			return table.remove(list, k)
 		end
 	end
+	return nil
 end
 
-function utils.sort_by(t, selector)
+function utils.table.sort_by(t, key)
 	table.sort(t, function(a, b)
-		return selector(a) < selector(b)
+		return key(a) < key(b)
 	end)
-end
-
-function utils.to_string(t)
-	local str = ""
-	for _, v in ipairs(t) do
-		str = str .. v
-	end
-	return str
+	return nil
 end
 
 return utils
