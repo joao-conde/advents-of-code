@@ -90,6 +90,14 @@ function utils.table.index_of(list, value)
 	return nil
 end
 
+function utils.table.invert(list)
+	local inverted = {}
+	for i, v in ipairs(list) do
+		inverted[v] = i
+	end
+	return inverted
+end
+
 function utils.table.remove_value(list, value)
 	for k, v in ipairs(list) do
 		if v == value then

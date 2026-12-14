@@ -1,24 +1,17 @@
 local utils = require("src.utils")
 
-local PATTERN = { "r", "o", "y", "g", "b", "v" }
+local COLORS = { "r", "o", "y", "g", "b", "v" }
+local COLORS_IDX = utils.table.invert(COLORS)
 
 local function compute_distance(waypoint1, waypoint2)
-	local i = utils.table.index_of(PATTERN, waypoint1)
-	local distance = 0
-
-	repeat
-		distance = distance + 1
-		i = i % #PATTERN + 1
-	until PATTERN[i] == waypoint2
-
-	return distance
+	return (COLORS_IDX[waypoint2] - COLORS_IDX[waypoint1] - 1) % #COLORS + 1
 end
 
-local function execute(program)
+local function execute(route)
 	local total_distance = 0
-	local cur = PATTERN[1]
+	local cur = COLORS[1]
 
-	for next_waypoint in utils.str.chars(program) do
+	for next_waypoint in utils.str.chars(route) do
 		total_distance = total_distance + compute_distance(cur, next_waypoint)
 		cur = next_waypoint
 	end
@@ -26,24 +19,13 @@ local function execute(program)
 	return total_distance
 end
 
-local function rearrange(program)
-	local rearranged = {}
-	local pattern_i = 0
-	local instructions = utils.table.collect(utils.str.chars(program))
-
-	while #instructions > 0 do
-		local pattern_jump = #PATTERN
-
-		local instruction
-		repeat
-			instruction = utils.table.remove_value(instructions, PATTERN[(pattern_i + pattern_jump) % #PATTERN + 1])
-			pattern_jump = pattern_jump - 1
-		until instruction ~= nil
-
-		table.insert(rearranged, instruction)
-	end
-
-	return table.concat(rearranged)
+local function rearrange(route)
+	local rank = { r = 1, v = 2, b = 3, g = 4, y = 5, o = 6 }
+	local colors = utils.table.collect(utils.str.chars(route))
+	utils.table.sort_by(colors, function(instruction)
+		return rank[instruction]
+	end)
+	return table.concat(colors)
 end
 
 local function main()
