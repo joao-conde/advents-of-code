@@ -1,18 +1,17 @@
-require("src.utils")
+local utils = require("src.utils")
 
 local function main()
-	local input = io.read_to_string("input/day01")
-	local lines = string.lines(input)
+	local input = io.lines("input/day01")
 
 	-- count frequency of each container ID
 	local frequencies = {}
-	for id in lines do
+	for id in input do
 		frequencies[id] = (frequencies[id] or 0) + 1
 	end
 
 	-- build a sorted list of (container ID, frequency)
-	local frequency_pairs = table.key_value_pairs(frequencies)
-	table.sort_by(frequency_pairs, function(e)
+	local frequency_pairs = utils.key_value_pairs(frequencies)
+	utils.sort_by(frequency_pairs, function(e)
 		return e[2]
 	end)
 

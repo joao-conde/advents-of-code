@@ -1,4 +1,10 @@
-io.read_to_string = function(file_name)
+local utils = {}
+
+function utils.chars(str)
+	return string.gmatch(str, ".")
+end
+
+function utils.read_to_string(file_name)
 	local file = io.open(file_name, "r")
 	if file == nil then
 		error("file not found: " .. file_name)
@@ -10,23 +16,19 @@ io.read_to_string = function(file_name)
 	return tostring(contents)
 end
 
-string.chars = function(str)
-	return string.gmatch(str, ".")
-end
-
-string.get = function(str, i)
+function utils.get(str, i)
 	return string.sub(str, i, i)
 end
 
-string.lines = function(str)
+function utils.lines(str)
 	return string.gmatch(str, "([^\n]+)")
 end
 
-string.slice = function(str, i, j)
+function utils.slice(str, i, j)
 	return string.sub(str, i, j)
 end
 
-table.find_key = function(t, value)
+function utils.find_key(t, value)
 	for k, v in ipairs(t) do
 		if v == value then
 			return k
@@ -34,7 +36,7 @@ table.find_key = function(t, value)
 	end
 end
 
-table.find_value = function(t, key)
+function utils.find_value(t, key)
 	for k, v in ipairs(t) do
 		if k == key then
 			return v
@@ -42,7 +44,7 @@ table.find_value = function(t, key)
 	end
 end
 
-table.from_iter = function(iter)
+function utils.from_iter(iter)
 	local t = {}
 	for x in iter do
 		table.insert(t, x)
@@ -50,7 +52,20 @@ table.from_iter = function(iter)
 	return t
 end
 
-table.key_value_pairs = function(t)
+function utils.enumerated(iterator)
+	local i = 0
+	return function()
+		local next = iterator()
+		if next == nil then
+			return nil
+		end
+
+		i = i + 1
+		return i, next
+	end
+end
+
+function utils.key_value_pairs(t)
 	local key_value_pairs = {}
 	for k, v in pairs(t) do
 		table.insert(key_value_pairs, { k, v })
@@ -58,13 +73,13 @@ table.key_value_pairs = function(t)
 	return key_value_pairs
 end
 
-table.print = function(t)
+function utils.print(t)
 	for k, v in pairs(t) do
 		print(tostring(k), ", ", tostring(v))
 	end
 end
 
-table.remove_value = function(t, value)
+function utils.remove_value(t, value)
 	for k, v in ipairs(t) do
 		if v == value then
 			return table.remove(t, k)
@@ -72,20 +87,18 @@ table.remove_value = function(t, value)
 	end
 end
 
-table.sort_by = function(t, selector)
+function utils.sort_by(t, selector)
 	table.sort(t, function(a, b)
-		if selector(a) < selector(b) then
-			return true
-		else
-			return false
-		end
+		return selector(a) < selector(b)
 	end)
 end
 
-table.to_string = function(t)
+function utils.to_string(t)
 	local str = ""
 	for _, v in ipairs(t) do
 		str = str .. v
 	end
 	return str
 end
+
+return utils
