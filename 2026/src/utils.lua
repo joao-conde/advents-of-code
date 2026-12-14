@@ -11,14 +11,14 @@ end
 
 function utils.io.read_to_string(file_path)
 	local file, open_err = io.open(file_path, "r")
-	if not file or open_err then
+	if open_err then
 		error(open_err, 2)
 	end
 
 	local contents, read_err = file:read("a")
 	file:close()
 
-	if not contents or read_err then
+	if read_err then
 		error(read_err, 2)
 	end
 
@@ -45,27 +45,18 @@ function utils.table.index_of(list, value)
 	return nil
 end
 
-function utils.table.find_value(list, key)
-	for k, v in ipairs(list) do
-		if k == key then
-			return v
-		end
-	end
-	return nil
-end
-
-function utils.table.collect(iter)
+function utils.table.collect(iterator_fn)
 	local t = {}
-	for x in iter do
+	for x in iterator_fn do
 		table.insert(t, x)
 	end
 	return t
 end
 
-function utils.iter.enumerate(iterator)
+function utils.iter.enumerate(iterator_fn, state, control)
 	local i = 0
 	return function()
-		local next = iterator()
+		local next = iterator_fn(state, control)
 		if next == nil then
 			return nil
 		end
@@ -87,7 +78,6 @@ function utils.table.dump(t)
 	for k, v in pairs(t) do
 		print(tostring(k), ", ", tostring(v))
 	end
-	return nil
 end
 
 function utils.table.remove_value(list, value)
@@ -103,7 +93,6 @@ function utils.table.sort_by(t, key)
 	table.sort(t, function(a, b)
 		return key(a) < key(b)
 	end)
-	return nil
 end
 
 return utils
