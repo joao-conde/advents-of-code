@@ -50,10 +50,10 @@ local function main()
 	local input = utils.io.read_to_string("input/day02")
 
 	local p1 = execute(input)
-	print("Part1: " .. p1)
+	print("Part1:", p1)
 
 	local p2 = execute(rearrange(input))
-	print("Part2: " .. p2)
+	print("Part2:", p2)
 end
 
 main()

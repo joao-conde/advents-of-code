@@ -21,11 +21,11 @@ local function main()
 	local p1 = frequency_pairs[frequencies_len].key
 		* frequency_pairs[frequencies_len - 1].key
 		* frequency_pairs[frequencies_len - 2].key
-	print("Part1: " .. math.tointeger(p1))
+	print("Part1:", p1)
 
 	-- pick bottom 3
 	local p2 = frequency_pairs[1].key * frequency_pairs[2].key * frequency_pairs[3].key
-	print("Part2: " .. math.tointeger(p2))
+	print("Part2:", p2)
 end
 
 main()
