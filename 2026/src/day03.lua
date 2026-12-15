@@ -35,7 +35,6 @@ end
 local function main()
 	local lines = io.lines("input/day03")
 
-	-- parse input as a map with two dimensional grid
 	local grid = {}
 	for i, line in utils.iter.enumerate(lines) do
 		for j, char in utils.iter.enumerate(utils.string.chars(line)) do
