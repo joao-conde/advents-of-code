@@ -6,6 +6,22 @@ local utils = {
 	table = {},
 }
 
+function utils.io.dump(x, indent)
+	indent = indent or ""
+	if type(x) ~= "table" then
+		print(indent .. tostring(x))
+		return
+	end
+	for k, v in pairs(x) do
+		if type(v) == "table" then
+			print(indent .. tostring(k) .. ":")
+			utils.io.dump(v, indent .. "  ")
+		else
+			print(indent .. tostring(k) .. " = " .. tostring(v))
+		end
+	end
+end
+
 function utils.io.read_to_string(file_path)
 	local file, open_err = io.open(file_path, "r")
 	if not file then
@@ -23,11 +39,11 @@ function utils.io.read_to_string(file_path)
 end
 
 function utils.iter.collect(iterator_fn, state, control)
-	local t = {}
-	for x in iterator_fn, state, control do
-		table.insert(t, x)
+	local list = {}
+	for value in iterator_fn, state, control do
+		table.insert(list, value)
 	end
-	return t
+	return list
 end
 
 function utils.iter.enumerate(iterator_fn, state, control)
@@ -82,6 +98,15 @@ function utils.str.chars(str)
 	return string.gmatch(str, ".")
 end
 
+function utils.table.all(t, fn)
+	for _, v in pairs(t) do
+		if not fn(v) then
+			return false
+		end
+	end
+	return true
+end
+
 function utils.table.entries(t)
 	local entries = {}
 	for k, v in pairs(t) do
@@ -90,20 +115,22 @@ function utils.table.entries(t)
 	return entries
 end
 
-function utils.table.dump(x, indent)
-	indent = indent or ""
-	if type(x) ~= "table" then
-		print(indent .. tostring(x))
-		return
-	end
-	for k, v in pairs(x) do
-		if type(v) == "table" then
-			print(indent .. tostring(k) .. ":")
-			utils.table.dump(v, indent .. "  ")
-		else
-			print(indent .. tostring(k) .. " = " .. tostring(v))
+function utils.table.filter(t, fn)
+	local new_table = {}
+	for k, v in pairs(t) do
+		if fn(v) then
+			new_table[k] = v
 		end
 	end
+	return new_table
+end
+
+function utils.table.map(t, fn)
+	local new_table = {}
+	for k, v in pairs(t) do
+		new_table[k] = fn(v)
+	end
+	return new_table
 end
 
 return utils
