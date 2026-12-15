@@ -6,6 +6,7 @@ local utils = {
 	table = {},
 }
 
+-- TODO: remove at the end
 function utils.io.dump(x, indent)
 	indent = indent or ""
 	if type(x) ~= "table" then
@@ -113,24 +114,6 @@ function utils.table.entries(t)
 		table.insert(entries, { key = k, value = v })
 	end
 	return entries
-end
-
-function utils.table.filter(t, fn)
-	local new_table = {}
-	for k, v in pairs(t) do
-		if fn(v) then
-			new_table[k] = v
-		end
-	end
-	return new_table
-end
-
-function utils.table.map(t, fn)
-	local new_table = {}
-	for k, v in pairs(t) do
-		new_table[k] = fn(v)
-	end
-	return new_table
 end
 
 return utils
