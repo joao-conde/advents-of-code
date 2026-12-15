@@ -2,7 +2,7 @@ local utils = {
 	io = {},
 	iter = {},
 	list = {},
-	str = {},
+	string = {},
 	table = {},
 }
 
@@ -72,17 +72,17 @@ function utils.list.invert(list)
 	return inverted
 end
 
-function utils.list.sort_by(list, key)
-	local sorted = {}
+function utils.list.sort_by(list, key_fn)
+	local decorated = {}
 	for i, v in ipairs(list) do
-		sorted[i] = {
+		decorated[i] = {
 			index = i,
-			key = key(v),
+			key = key_fn(v),
 			value = v,
 		}
 	end
 
-	table.sort(sorted, function(a, b)
+	table.sort(decorated, function(a, b)
 		if a.key ~= b.key then
 			return a.key < b.key
 		else
@@ -90,22 +90,13 @@ function utils.list.sort_by(list, key)
 		end
 	end)
 
-	for i, v in ipairs(sorted) do
+	for i, v in ipairs(decorated) do
 		list[i] = v.value
 	end
 end
 
-function utils.str.chars(str)
+function utils.string.chars(str)
 	return string.gmatch(str, ".")
-end
-
-function utils.table.all(t, fn)
-	for _, v in pairs(t) do
-		if not fn(v) then
-			return false
-		end
-	end
-	return true
 end
 
 function utils.table.entries(t)

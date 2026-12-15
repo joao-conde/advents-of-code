@@ -38,7 +38,7 @@ local function main()
 	-- parse input as a map with two dimensional grid
 	local grid = {}
 	for i, line in utils.iter.enumerate(lines) do
-		for j, char in utils.iter.enumerate(utils.str.chars(line)) do
+		for j, char in utils.iter.enumerate(utils.string.chars(line)) do
 			if char == "#" then
 				grid[i] = grid[i] or {}
 				grid[i][j] = true

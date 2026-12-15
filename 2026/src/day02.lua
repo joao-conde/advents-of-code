@@ -12,7 +12,7 @@ local function execute(route)
 	local total_distance = 0
 	local prev = COLORS[1]
 
-	for color in utils.str.chars(route) do
+	for color in utils.string.chars(route) do
 		total_distance = total_distance + compute_distance(prev, color)
 		prev = color
 	end
@@ -21,7 +21,7 @@ local function execute(route)
 end
 
 local function rearrange(route)
-	local colors = utils.iter.collect(utils.str.chars(route))
+	local colors = utils.iter.collect(utils.string.chars(route))
 	utils.list.sort_by(colors, function(color)
 		return COLORS_RANK[color]
 	end)
