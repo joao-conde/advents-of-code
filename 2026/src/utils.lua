@@ -108,11 +108,7 @@ function utils.string.chars(str)
 end
 
 function utils.string.split(str, sep)
-	if sep then
-		return string.gmatch(str, "[^" .. sep .. "]")
-	else
-		return string.gmatch(str, "%S+")
-	end
+	return string.gmatch(str, "[^" .. (sep or "%s") .. "]+")
 end
 
 function utils.table.entries(t)
