@@ -51,7 +51,7 @@ local function build_button(str)
 	error("unknown button:" .. str, 1)
 end
 
-local function bfs(buttons, max)
+local function bfs(buttons, max_presses)
 	local queue_head = 1
 	local queue = { { display = 0, presses = 0 } }
 	local displays = {}
@@ -60,12 +60,12 @@ local function bfs(buttons, max)
 		local cur = queue[queue_head]
 		queue_head = queue_head + 1
 
-		displays[cur.display] = true
 		for _, button in ipairs(buttons) do
 			local next_display = button(cur.display)
 			local next_presses = cur.presses + 1
 
-			if not displays[next_display] and next_presses <= max and next_display <= MAX_DISPLAY then
+			if not displays[next_display] and next_presses <= max_presses and next_display <= MAX_DISPLAY then
+				displays[next_display] = true
 				table.insert(queue, { display = next_display, presses = next_presses })
 			end
 		end
