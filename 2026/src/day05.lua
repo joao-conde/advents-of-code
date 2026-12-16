@@ -1,5 +1,7 @@
 local utils = require("src.utils")
 
+local MAX_DISPLAY = 9999
+
 local function build_microwave(display)
 	local self = {
 		display = display or 0,
@@ -78,39 +80,43 @@ local function build_button(str)
 	return { op = "replace", first = math.tointeger(first), second = math.tointeger(second) }
 end
 
-local function try_buttons(microwave, buttons, pressed, displays)
-	displays[microwave.display] = true
-	if pressed == 3 then
-		return displays
+local function dfs(state)
+	if state.prune_branch_fn(state) then
+		return state.displays
 	end
 
-	for _, button in ipairs(buttons) do
-		local next_microwave = build_microwave(microwave.display)
+	for _, button in ipairs(state.buttons) do
+		local next_microwave = build_microwave(state.microwave.display)
 		next_microwave.push_button(button)
 
-		try_buttons(next_microwave, buttons, pressed + 1, displays)
-	end
-
-	return displays
-end
-
-local function try_buttons2(microwave, buttons, pressed, displays)
-	if displays[microwave.display] then
-		return displays
-	end
-
-	displays[microwave.display] = true
-
-	for _, button in ipairs(buttons) do
-		local next_microwave = build_microwave(microwave.display)
-		next_microwave.push_button(button)
-
-		if next_microwave.display <= 9999 then
-			try_buttons2(next_microwave, buttons, pressed + 1, displays)
+		-- this limit is safe for part one too since with 3 button
+		-- presses you can't go over 4 digits
+		if next_microwave.display <= MAX_DISPLAY then
+			dfs({
+				buttons = state.buttons,
+				microwave = next_microwave,
+				pressed = state.pressed + 1,
+				displays = state.displays,
+				prune_branch_fn = state.prune_branch_fn,
+			})
 		end
 	end
 
-	return displays
+	return state.displays
+end
+
+local function solve(buttons, prune_branch_fn)
+	local initial_state = {
+		buttons = buttons,
+		microwave = build_microwave(),
+		pressed = 0,
+		displays = {},
+		prune_branch_fn = prune_branch_fn,
+	}
+	local displays = dfs(initial_state)
+	local keys = utils.table.keys(displays)
+	local sum = utils.list.sum(keys)
+	return sum
 end
 
 local function main()
@@ -122,14 +128,22 @@ local function main()
 		table.insert(buttons, button)
 	end
 
-	local displays = try_buttons(build_microwave(), buttons, 0, {})
-	local keys = utils.table.keys(displays)
-	local p1 = utils.list.sum(keys)
+	local p1 = solve(buttons, function(state)
+		state.displays[state.microwave.display] = true
+		if state.pressed == 3 then
+			return true
+		end
+		return false
+	end)
 	print("Part1:", p1)
 
-	local displays = try_buttons2(build_microwave(), buttons, 0, {})
-	local keys = utils.table.keys(displays)
-	local p2 = utils.list.sum(keys)
+	local p2 = solve(buttons, function(state)
+		if state.displays[state.microwave.display] then
+			return true
+		end
+		state.displays[state.microwave.display] = true
+		return false
+	end)
 	print("Part2:", p2)
 end
 
