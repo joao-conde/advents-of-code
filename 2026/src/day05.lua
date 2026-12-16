@@ -32,7 +32,7 @@ local function build_button(str)
 		end
 	end
 
-	local divide = string.match(str, "%[%/(%d+)%]")
+	local divide = string.match(str, "%[/(%d+)%]")
 	if divide then
 		local value = math.tointeger(divide)
 		return function(display)
@@ -48,7 +48,7 @@ local function build_button(str)
 		end
 	end
 
-	error("unknown button:" .. str, 1)
+	error("unknown button: " .. str)
 end
 
 local function bfs(buttons, max_presses)
@@ -76,9 +76,7 @@ end
 
 local function solve(buttons, max_presses)
 	local displays = bfs(buttons, max_presses)
-	local keys = utils.table.keys(displays)
-	local sum = utils.list.sum(keys)
-	return sum
+	return utils.list.sum(utils.table.keys(displays))
 end
 
 local function main()
