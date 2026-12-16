@@ -54,7 +54,7 @@ end
 local function bfs(buttons, max_presses)
 	local queue_head = 1
 	local queue = { { display = 0, presses = 0 } }
-	local displays = {}
+	local displays = { [0] = true }
 
 	while queue_head <= #queue do
 		local cur = queue[queue_head]
