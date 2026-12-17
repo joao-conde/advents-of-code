@@ -41,6 +41,10 @@ local function main()
 
 	local x, y = locate(instructions, "SHOVEL")
 	print("Part1:", x .. "," .. y)
+
+	-- TODO: part two needs an actual linear equation solver
+	-- using Gauss-Jordan elimination
+	-- it can then be used for part one too
 end
 
 main()
