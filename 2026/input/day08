@@ -1,0 +1,3 @@
+Seed: krtmwjgn
+Password start: 1268
+Password length: 16
